@@ -8,3 +8,13 @@ Mở **PowerShell (Run as Administrator)** và chạy lệnh sau:
 
 ```powershell
 irm "https://raw.githubusercontent.com/anhduytan2000-netizen/rename-no-name-icon-desktop-untratime/main/code" | iex
+````
+
+## Cách sử dụng nhanh
+
+Mở **PowerShell (Run as Administrator)** và chạy lệnh sau:
+
+```powershell
+Remove-Item -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\CLSID\{20D04FE0-3AEA-1069-A2D8-08002B30309D}" -Recurse -Force
+ie4uinit.exe -show
+`
