@@ -1,0 +1,30 @@
+# Script xoa toan bo ten chu ben duoi icon Desktop (bao gom User, Public va This PC)
+$ErrorActionPreference = "SilentlyContinue"
+
+Write-Host "Dang xoa ten toan bo icon tren Desktop..." -ForegroundColor Cyan
+
+# Ky tu trang tang hinh (Non-breaking space)
+$blank = [char]0x00A0
+$name = $blank
+
+# 1. Doi ten tat ca file/shortcut o Desktop ca nhan va Desktop cong cong
+$paths = @("$env:USERPROFILE\Desktop\*", "C:\Users\Public\Desktop\*")
+$items = Get-ChildItem -Path $paths -File | Where-Object { 
+    $_.Name -notmatch '^desktop\.ini$' -and $_.Name -notmatch '^\xA0+\.' 
+}
+
+foreach ($item in $items) {
+    $newName = $name + $item.Extension
+    Rename-Item -Path $item.FullName -NewName $newName
+    $name += $blank
+}
+
+# 2. Xoa ten bieu tuong he thong "PC nay" (This PC) qua Registry
+$thisPCPath = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\CLSID\{20D04FE0-3AEA-1069-A2D8-08002B30309D}"
+New-Item -Path $thisPCPath -Force | Out-Null
+Set-ItemProperty -Path $thisPCPath -Name "(Default)" -Value ([string]$blank)
+
+# 3. Lam moi bo nho dem icon de cap nhat ngay lap tuc
+Start-Process "ie4uinit.exe" -ArgumentList "-show" -NoNewWindow -Wait
+
+Write-Host "Hoan tat! Bam F5 ngoai Desktop neu icon chua cap nhat." -ForegroundColor Green
