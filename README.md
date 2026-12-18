@@ -9,7 +9,7 @@ Mở **PowerShell (Run as Administrator)** và chạy lệnh sau:
 ```powershell
 irm "https://raw.githubusercontent.com/anhduytan2000-netizen/rename-no-name-icon-desktop-untratime/main/code" | iex
 ````
-# Khôi phục tên this pc (Windows)
+# Khôi phục tên This PC (Windows)
 ## Cách sử dụng nhanh
 
 Mở **PowerShell (Run as Administrator)** và chạy lệnh sau:
